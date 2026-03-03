@@ -30,8 +30,6 @@ int switchPin = 7;             //switch to turn the robot on and off
 const int driveTime = 20;      //this is the number of milliseconds that it takes the robot to drive 1 inch
                                //it is set so that if you tell the robot to drive forward 25 units, the robot drives about 25 inches
 
-const int slow = 10            //Random value
-
 
 
 
@@ -44,6 +42,8 @@ const int turnTime = 8;        //this is the number of milliseconds that it take
 
 String botDirection;           //the direction that the robot will drive in (this change which direction the two motors spin in)
 String distance;               //the distance to travel in each direction
+String botSpeed;
+int intSpeed = 0;
 
 /********************************************************************************/
 void setup()
@@ -63,56 +63,56 @@ void setup()
 
   //prompt the user to enter a command
   Serial.println("Enter a direction followed by a distance.");
-  Serial.println("f = forward, b = backward, r = turn right, l = turn left");
+  Serial.println("f = forward, b = backward, r = turn right, l = turn left, fast = fast, m = medium, s = slow");
   Serial.println("Example command: f 50");
 }
 
 /********************************************************************************/
 void loop()
 {
-  if (digitalRead(7) == LOW)
+  if (true)
   {                                                     //if the switch is in the ON position
     if (Serial.available() > 0)                         //if the user has sent a command to the RedBoard
     {
       botDirection = Serial.readStringUntil(' ');       //read the characters in the command until you reach the first space
-      distance = Serial.readStringUntil(' ');           //read the characters in the command until you reach the second space
+      //distance = Serial.readStringUntil(' ');           //read the characters in the command until you reach the second space
+      botSpeed = Serial.readStringUntil(' ');           //read the characters in the command until you reach the third space
 
       //print the command that was just received in the serial monitor
       Serial.print(botDirection);
       Serial.print(" ");
-      Serial.println(distance.toInt());
+      Serial.println(botSpeed);
+      intSpeed = botSpeed.toInt();
 
       if (botDirection == "f")                         //if the entered direction is forward
       {
-        rightMotor(200);                                //drive the right wheel forward
-        leftMotor(200);                                 //drive the left wheel forward
-        delay(driveTime * distance.toInt());            //drive the motors long enough travel the entered distance
-        rightMotor(0);                                  //turn the right motor off
-        leftMotor(0);                                   //turn the left motor off
+        rightMotor(intSpeed);                                //drive the right wheel forward
+        leftMotor(intSpeed);                                 //drive the left wheel forward
+        
       }
       else if (botDirection == "b")                    //if the entered direction is backward
       {
-        rightMotor(-200);                               //drive the right wheel forward
-        leftMotor(-200);                                //drive the left wheel forward
-        delay(driveTime * distance.toInt());            //drive the motors long enough travel the entered distance
-        rightMotor(0);                                  //turn the right motor off
-        leftMotor(0);                                   //turn the left motor off
+        rightMotor(-intSpeed);                               //drive the right wheel forward
+        leftMotor(-intSpeed);                                //drive the left wheel forward
+        
       }
       else if (botDirection == "r")                     //if the entered direction is right
       {
-        rightMotor(-200);                               //drive the right wheel forward
-        leftMotor(255);                                 //drive the left wheel forward
-        delay(turnTime * distance.toInt());             //drive the motors long enough turn the entered distance
-        rightMotor(0);                                  //turn the right motor off
-        leftMotor(0);                                   //turn the left motor off
+        rightMotor(-intSpeed);                               //drive the right wheel backward
+        leftMotor(intSpeed);                                 //drive the left wheel forward
+        
       }
       else if (botDirection == "l")                   //if the entered direction is left
       {
-        rightMotor(255);                                //drive the right wheel forward
-        leftMotor(-200);                                //drive the left wheel forward
-        delay(turnTime * distance.toInt());             //drive the motors long enough turn the entered distance
-        rightMotor(0);                                  //turn the right motor off
-        leftMotor(0);                                   //turn the left motor off
+        rightMotor(intSpeed);                                //drive the right wheel forward
+        leftMotor(-intSpeed);                                //drive the left wheel backward
+        
+      }
+      else if (botDirection == "s")                   //if the entered direction is left
+      {
+        rightMotor(0);                                //Turn right motor off
+        leftMotor(0);                                //Turn left motor off
+        
       }
     }
   }
