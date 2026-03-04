@@ -6,8 +6,8 @@
  * by Isaac100
  */
 
-const int trigPin = 11;
-const int echoPin = 12;
+const int trigPin = 6;
+const int echoPin = 7;
 
 float duration, distance;
 
